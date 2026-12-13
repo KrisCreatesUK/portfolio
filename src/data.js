@@ -1,303 +1,316 @@
 /* =========================================================
    SITE DATA
    Single source of truth for every string on the site.
+   Real figures only: nothing here is rounded up or invented.
    ========================================================= */
 
 export const profile = {
-  name: "Kris Sull",
+  name: "Kris",
   handle: "KrisCreates",
-  role: "Full-Stack Developer",
+  role: "Full-stack developer",
   location: "United Kingdom",
   email: "hello@kriscreates.co.uk",
-  yearsBuilding: 15,
-  tagline:
-    "I build and ship complete products — the data pipeline, the API, the interface, the licensing, the deploy.",
+  headline: "Built it. Shipped it. Still running it.",
+  pitch: "UK-based · independent · from first commit to live product",
+  stackLine: [
+    { label: "PHP", icons: ["php"] },
+    { label: "JavaScript / React", icons: ["javascript", "react"] },
+    { label: "Python", icons: ["python"] },
+    { label: "Kotlin", icons: ["kotlin"] },
+    { label: "React Native", icons: ["react"] },
+    { label: "Linux servers", icons: ["linux"] },
+  ],
+  short:
+    "A competition platform, two Android apps, a video publishing pipeline and a games console for tablets. I designed, built, hosted and still run the lot.",
   intro:
-    "Four systems, four different runtimes. A commercial WordPress plugin suite with its own licence server, two native Android apps built on real data — one for lorry drivers, one for card collectors — and a Python video pipeline that turns long podcasts into published shorts. Same person on the schema, the game canvas, the OCR parser and the CSS.",
-  /* what the tour guide says at head office, under the tagline */
-  welcome:
-    "Sit back — the tour takes you past each one. Hold GO to speed up, back to reverse, or tap a building to go in.",
+    "Fifteen years self-taught. A competition website platform with its own hosting, designers, game engine and licence server; two Android apps on Google Play; a video pipeline; and a games console for family tablets. Same person on the schema, the canvas, the server and the stylesheet.",
 };
 
-/* ---------------------------------------------------------
-   CREDENTIAL COUNTER — every figure here is verifiable in
-   the projects below. Nothing invented.
---------------------------------------------------------- */
-export const counters = [
-  { value: profile.yearsBuilding, suffix: "+", label: "Years coding", sub: "Self-taught" },
-  { value: 4, suffix: "", label: "Runtimes shipped", sub: "PHP · Python · Native" },
-  { value: 9, suffix: "", label: "Game modules live", sub: "CompKit premium" },
-  { value: 11, suffix: "", label: "Products shipped", sub: "All still in service" },
-];
-
-export const readout = [
-  "SYS :: KRISCREATES // FULL-STACK",
-  "NODE :: UK / GMT+0",
-  "STATE :: AVAILABLE FOR WORK",
-  "LOAD :: 4 SYSTEMS IN SERVICE",
+/* The spec panel beside the headline. A row with `live` is refreshed
+   in the browser; the value here is what the prerender ships. */
+export const spec = [
+  { k: "Status", v: "Available for contract work", dot: true },
+  { k: "Based", v: "United Kingdom · remote" },
+  { k: "On Google Play", v: "2 apps" },
+  { k: "CompKit engine", v: "v3.5.4", live: "compkit" },
+  { k: "Self-taught", v: "15 years" },
 ];
 
 /* ---------------------------------------------------------
-   PROJECTS — one per drive bay, top to bottom
+   PROJECTS — in the order they appear
+   accent: the product's own colour (stripes, fills)
+   ink:    a darker cut of it, readable as text on paper
+   shots:  "landscape" | "phone" | "none"
 --------------------------------------------------------- */
 export const projects = [
   {
     id: "compkit",
-    logo: "/logos/compkit.png",
-    clip: "/clips/compkit.mp4",
-    clipSm: "/clips/compkit-sm.mp4",
-    poster: "/clips/compkit.webp",
-    venue: "casino",
-    /* the tour guide, as you come up on it */
-    place: "The casino",
-    guide:
-      "On a competition site the instant-win result used to be a line of text. CompKit turns it into a game the customer plays — nine of them, from scratch cards to a claw machine.",
-    index: "01",
-    code: "NO_01",
-    name: "CompKit Game Engine",
-    kind: "Commercial WordPress product",
+    no: "01",
+    name: "CompKit",
+    kind: "Competition platform",
     status: "Live",
-    statusTone: "live",
-    year: "2025 — present",
-    version: "v3.0.81",
+    tone: "live",
+    year: "2025 —",
+    version: "v3.5.4",
+    liveVersion: "compkit",
+    platform: "Web · PHP · JS",
+    accent: "#0091ff",
+    flood: "#0091ff",
+    onFlood: "#ffffff",
+    pitch: "Design the website. Build the games. Run the whole thing on servers I manage.",
+    ink: "#0067b8",
+    logo: "/logos/compkit.png",
+    wordmark: "/logos/compkit/compkit-wordmark.webp",
+    family: [
+      { name: "Websites", src: "/logos/compkit/websites.webp" },
+      { name: "Game Engine", src: "/logos/compkit/game-engine.webp" },
+      { name: "Companion app", src: "/logos/compkit/companion.webp" },
+      { name: "Themes", src: "/logos/compkit/themes.webp" },
+      { name: "Extra", src: "/logos/compkit/extra.webp", wide: true },
+    ],
     blurb:
-      "A WooCommerce plugin suite that turns the instant-win result on an order confirmation page into a game the customer plays — scratch, spin, slots, claw, darts, race, balloon pop, shootout or a typing fight.",
+      "CompKit started as a plugin that turned instant-win results into games. It's grown into a complete platform for UK competition businesses: browser-based website and game design, automatic site building, hosting and the software behind it.",
     body: [
-      "The free core is a full plugin in its own right: it hooks WooCommerce order completion, renders the reveal on the confirmation page, and holds back the confirmation email until every ticket has been played — otherwise the inbox spoils the result before the customer even lands on the page.",
-      "On top sit nine premium game modules, each an HTML5 canvas engine licensed separately at £9.99 a month. Every module has its own admin settings page with a live device-emulating preview, global defaults with per-product overrides and a 'Use Global' fallback, and theme files — one JSON that re-skins a game from Galaxy Grab to Candy Catcher, importable at either level. Artwork is uploadable down to the trackside advertising boards inside the race track.",
-      "The commercial side is mine too. A licence server validates subscriptions and serves every game engine remotely — nothing ships in the zip, so a stripped licence check leaves a plugin with no games in it. It builds white-label cores on demand for agencies, drives in-dashboard auto-updates, and stages every release to the demo sites first: customers only see a version once it's been played through and published from the vault.",
+      "Design your site is a full website designer that runs in the browser. Choose from nine genuinely different designs, each with its own layout, then change the name, logo, colours, style, sections and prizes. The real site redraws as you work, on desktop or phone. Design your game works the same way for all nine games. Every setting and picture is editable, with a live phone preview that plays exactly as a customer would see it. Designs are saved to my server, so the finished build uses exactly what was designed.",
+      "CompKit Websites handles the hosting and site creation. A business signs up and its website is automatically built from its saved design in about three minutes, on servers I run. Owners connect their own domain, set their colours and go live from a dashboard designed around running competitions. It shows takings, tickets sold and what's ending soon, without ever showing them a conventional admin screen. There's also a companion phone app for running live draws directly onto the website.",
+      "Underneath it all are the Game Engine, where the original product began, and the licence server that sells it. The engine hooks into WooCommerce order completion, plays the reveal on the confirmation page and holds the confirmation email until every ticket has been played. Games are served remotely by the licence server. Nothing is included in the plugin zip, so removing a licence check leaves you with a plugin and no games. The same server builds white-label versions for agencies and stages every release on demo sites before it reaches customers.",
     ],
     highlights: [
-      "9 premium canvas game engines, every one re-skinnable",
-      "Licence API with remote engine delivery — no code in the zip",
-      "Smart Email Delay Handler stops spoiler emails",
-      "Live admin preview with device emulation",
-      "Global defaults, per-product overrides, theme import/export",
-      "White-label builds, staged releases, auto-update channel",
+      "Design your site: nine full designs, edited live on desktop and phone",
+      "Design your game: every setting and picture, in a live phone preview",
+      "Websites built automatically from saved designs in about three minutes",
+      "Owner dashboard for takings, tickets and what's ending soon",
+      "Nine premium canvas games, from scratch cards to boxing",
+      "Remote game delivery, agency white-labelling and staged releases",
     ],
-    stack: ["PHP 8", "WordPress", "WooCommerce", "JavaScript", "HTML5 Canvas", "MySQL", "REST API", "HMAC-signed delivery", "Licence server"],
+    stack: ["PHP 8", "JavaScript", "HTML5 Canvas", "WordPress", "WooCommerce", "MySQL", "Linux VPS", "nginx", "Bash", "Stripe", "REST APIs"],
     links: [
       { label: "compkit.kriscreates.co.uk", href: "https://compkit.kriscreates.co.uk", primary: true },
-      { label: "Play a live demo", href: "https://demos.kriscreates.co.uk/compkit/" },
+      { label: "Design your site", href: "https://build.compkit.site/" },
+      { label: "Design your game", href: "https://demos.kriscreates.co.uk/compkit/design-your-game/" },
     ],
-    accent: "#0091ff",   // the CompKit blue, not the site green
-    shot: "/shots/hero-compkit.webp",
-    shotFit: "landscape",
+    shots: "landscape",
     images: [
-      { src: "/shots/compkit-scratchcard-play-black-gold.webp", caption: "Scratch Card — Black Gold theme, symbols game, sums game and prize vault" },
-      { src: "/shots/compkit-slots-play-pharaohs-fortune.webp", caption: "Slot Machine — Pharaoh's Fortune, one ticket per spin" },
-      { src: "/shots/compkit-grabclaw-play-candy-catcher.webp", caption: "Prize Grab Claw — Candy Catcher, results rail on the right" },
-      { src: "/shots/compkit-racecar-play-rival-rush.webp", caption: "Race Car — Rival Rush, with a ticket per race and sponsor boards trackside" },
-      { src: "/shots/compkit-darts-play-treasure-target.webp", caption: "Darts — Treasure Target, thrown from a pirate ship" },
-      { src: "/shots/compkit-football-play-ocean-cup.webp", caption: "Penalty Shootout — Ocean Cup, aim, power and a keeper who dives" },
-      { src: "/shots/compkit-balloonpop-play-pop-busters.webp", caption: "Balloon Pop — Pop Busters, auto-play or quick-play for big ticket counts" },
-      { src: "/shots/compkit-spin-play-sunset-surprise.webp", caption: "Spin the Wheel — Sunset Surprise, reveal-all for the impatient" },
-      { src: "/shots/compkit-admin.webp", caption: "Every game has this: the settings page with a live, device-emulating preview beside it" },
+      { src: "/shots/compkit-site-designer.webp", caption: "Design your site: the Arcade layout, updated live with the business's own name" },
+      { src: "/shots/compkit-game-designer.webp", caption: "Design your game: edit every setting and picture, then play the phone preview" },
+      { src: "/shots/compkit-site-turbo.webp", caption: "A finished Turbo site, with tickets, countdowns, winners and instant wins" },
+      { src: "/shots/compkit-owner-dashboard.webp", caption: "The owner's dashboard: takings, tickets sold and what's ending soon (sample data)" },
+      { src: "/shots/compkit-scratchcard-play-black-gold.webp", caption: "Scratch Card in play: symbols game, sums game and prize vault" },
+      { src: "/shots/compkit-racecar-play-rival-rush.webp", caption: "Race Car in play, complete with sponsor boards trackside" },
     ],
   },
   {
     id: "truck-it",
-    logo: "/logos/truck-it.png",
-    clip: "/clips/truck-it.mp4",
-    clipSm: "/clips/truck-it-sm.mp4",
-    poster: "/clips/truck-it.webp",
-    venue: "depot",
-    place: "The services",
-    guide:
-      "A map for lorry drivers that answers what no sat-nav does at 8pm: where can I stop for the night without paying? 4,581 free stops, built from OpenStreetMap.",
-    index: "02",
-    code: "NO_02",
+    no: "02",
     name: "Truck It Lets Park",
-    kind: "Native mobile app + data pipeline",
-    status: "Closed testing",
-    statusTone: "build",
-    year: "2026",
-    version: "Expo SDK 57",
+    kind: "Android app and data pipeline",
+    status: "Live on Google Play",
+    tone: "live",
+    year: "2026 —",
+    version: "Android",
+    platform: "React Native",
+    accent: "#2b6fd6",
+    flood: "#0f2a52",
+    onFlood: "#ffffff",
+    pitch: "Where can a lorry stop tonight for free? More than 4,500 stops, mapped from OpenStreetMap.",
+    ink: "#1f56ad",
+    logo: "/logos/truck-it-icon.png",
     blurb:
-      "A map app for HGV drivers that answers the question no sat-nav does at 8pm: where can I legally stop for the night without paying for it?",
+      "A parking map for lorry drivers. It answers a question most sat-navs can't: where can I stop tonight without paying for it?",
     body: [
-      "There is no national dataset of UK lay-bys or lorry parking — I checked data.gov.uk, the DfT lorry-parking surveys and the devolved studies, and every one is aggregate only. So the dataset is built from OpenStreetMap: Geofabrik extracts for Great Britain and Northern Ireland processed locally in Python, filtered to features with an explicit HGV, lay-by or rest-area signal, deduplicated, then enriched with nearby roads, rail, land use and administrative geography. 4,581 stops ship in the app, alongside 1,847 low bridges and weight limits, 2,514 forecourt shops a lorry can pull in to, and every service area with its showers, fuel brand and overnight price scraped from the operators' own pages.",
-      "Honesty is the product. Nothing in OSM says a site permits overnight parking, so every location carries a classification that says exactly how much is known, and 'nobody has said' is shown as exactly that. Drivers fill the gaps: one-tap I've Been reports (parked OK, no room, moved on, not free), spaces left, photos of the way in, artic-OK and canopy-height reports on forecourts, and spots the map never had — all shared through a PHP/MySQL service with a trust dial from desk research to well used. Position is used once to sort by distance and never leaves the phone.",
-      "The planning kit is the Pro tier at £1.99 a month: type two towns and every stop within two or five miles of the corridor is listed in the order you reach it with an arrival time, the driving-hours ring fades out anything you can't legally get to, offline map regions, fuel forecourts filtered to the brand your card runs on, and cab mode that dims the whole screen for a lay-by at 11pm. The map, the sites and reporting stay free for everyone — the shared data is the product, and nobody should be priced out of contributing to it.",
+      "There is no national dataset of UK lay-bys or lorry parking. Data.gov.uk, DfT lorry-parking surveys and the devolved studies provide aggregate figures, not a usable list of places. So I built one. The data comes from OpenStreetMap, using Geofabrik extracts for Great Britain and Northern Ireland, processed locally in Python. Features are filtered for explicit HGV, lay-by or rest-area signals, then deduplicated and enriched. The app contains over 4,500 stops, alongside low bridges, weight limits, forecourt shops with lorry access, and service areas with details of showers, fuel brands and overnight prices.",
+      "The important part is knowing what the data doesn't tell you. OpenStreetMap doesn't say whether a site allows overnight parking, so every stop gets a classification showing exactly how much is known. If nobody has confirmed it, the app says 'nobody has said'. It doesn't pretend otherwise. Drivers can fill in the gaps with one-tap check-ins, available spaces, photos of entrances and places missing from the map. That shared data runs through a PHP/MySQL service. Location is used to sort results by distance and never leaves the phone.",
+      "Route planning, sat-nav hand-off and the driving-hours ring sit in the Pro tier. It's a one-off £6.99, with no subscription. Enter two towns and the app lists every stop near the route, in driving order, with an arrival time. Stops you can't legally reach before your remaining hours run out fade away. Day and night map styles, offline map regions and fuel-card filters are available to everyone. The map, locations and reporting remain free. The shared data is what makes it useful.",
     ],
     highlights: [
-      "4,581 free stops built from OSM extracts in Python",
-      "Confidence-graded: 'nobody has said' is never dressed up",
-      "Route planning: stops along the corridor, in order, with arrival times",
-      "Driver reports, photos, spaces left and added spots, synced offline-first",
-      "Low bridges, services, forecourt shops and fuel-card brands as layers",
-      "Driving-hours ring, cab mode, offline map regions",
-      "No ads, no accounts, no tracking",
+      "Over 4,500 stops, processed from OSM extracts in Python",
+      "Confidence-graded parking information, with unknowns clearly labelled",
+      "Route planning, arrival times and a driving-hours ring",
+      "Driver check-ins, photos, spaces available and missing locations",
+      "Low bridges, weight limits, services and fuel-card map layers",
+      "No adverts, accounts or tracking",
     ],
-    stack: ["React Native", "Expo", "TypeScript", "MapLibre", "OSRM", "Python", "pyosmium", "OpenStreetMap", "PHP", "MySQL", "Google Play Billing"],
+    stack: ["React Native", "Expo", "TypeScript", "MapLibre", "OSRM", "Python", "pyosmium", "OpenStreetMap", "PHP", "MySQL", "Play Billing"],
     links: [
-      { label: "hgvparking.kriscreates.co.uk", href: "https://hgvparking.kriscreates.co.uk", primary: true },
+      { label: "Get it on Google Play", href: "https://play.google.com/store/apps/details?id=uk.hgvparking.app", primary: true },
+      { label: "hgvparking.kriscreates.co.uk", href: "https://hgvparking.kriscreates.co.uk" },
     ],
-    accent: "#A78BFA",
-    shot: "/shots/hero-truckit.webp",
-    shotFit: "landscape",
+    shots: "phone",
     images: [
-      { src: "/shots/truckit-route-map-device.webp", caption: "Birmingham to Carlisle — 192 free stops within five miles of the route, in the order you reach them" },
-      { src: "/shots/truckit-filters-device.webp", caption: "Filters: artic OK, overnight OK, quiet, toilets, plus fuel brands and services on the map" },
-      { src: "/shots/truckit-route-stops-device.webp", caption: "Route stops with distance off-route and the honest 'unknown' where nothing confirms overnight status" },
-      { src: "/shots/truckit-splash-device.webp", caption: "Plan your night before your hours run out" },
+      { src: "/shots/truckit-day-j11.webp", caption: "M6 J11: parking, fuel-card sites, shops and low bridges on one map" },
+      { src: "/shots/truckit-day-filter-parking.webp", caption: "Filter the map to find the kind of stop you need" },
+      { src: "/shots/truckit-day-layby-facilities.webp", caption: "A lay-by's details: what's known and what's still unconfirmed" },
+      { src: "/shots/truckit-day-layby-bridges.webp", caption: "Low bridges and weight limits around each stop" },
     ],
   },
   {
     id: "pokellectr",
-    logo: "/logos/pokellectr.png",
-    clip: "/clips/pokellectr.mp4",
-    clipSm: "/clips/pokellectr-sm.mp4",
-    poster: "/clips/pokellectr.webp",
-    venue: "shop",
-    place: "The card shop",
-    guide:
-      "Point a phone at a trading card and it knows which one it is in about a second — then it writes the eBay listing and puts it up for you.",
-    index: "03",
-    code: "NO_03",
-    name: "Pokéllectr",
-    kind: "Native Android app",
+    no: "03",
+    name: "Pokellectr",
+    kind: "Android app",
     status: "Live on Google Play",
-    statusTone: "live",
-    year: "2026",
-    version: "v1.0.1",
+    tone: "live",
+    year: "2026 —",
+    version: "Android",
+    platform: "React Native",
+    accent: "#f2c200",
+    flood: "#f2c200",
+    onFlood: "#2b2200",
+    pitch: "Scan a trading card in about a second. Get a finished eBay listing, ready to sell.",
+    ink: "#806500",
+    onAccent: "#2b2200",
+    logo: "/logos/pokellectr-icon.png",
     blurb:
-      "Scanning a card is the easy bit. Selling it is what takes all night — so Pokéllectr identifies the card in about a second, then writes the listing for you and puts it on eBay.",
+      "Identifying a card takes a second. Turning it into a listing takes considerably longer. Pokellectr does both: it identifies the card, writes the listing and puts it on eBay.",
     body: [
-      "Every card ever printed ships inside the app as a binary, so identification is instant and works with no signal at a fair or in the car. Reading is ML Kit OCR, but OCR of a card is a mess: attack names read like card names, collector numbers arrive as 'GOBno35/ 197', promos print a different set code than the data stores. The parser picks the name by layout — the tallest line above the collector number — matches word by word, sanity-checks the number against the printed set size, and needs two agreeing reads before it auto-files. When text fails on foil glare or a full-art name, a difference hash of the illustration finds the card by its picture instead.",
-      "Selling is the half that makes it worth having. Link an eBay account through my own OAuth server — the app never holds the token — tick fifty cards and it writes every listing: title, set, number, rarity, finish, condition, photo and each item specific eBay demands for trading cards, priced off today's market with a floor you set. Sold cards leave the binder on their own. For the marketplaces with no usable API it writes the file their own tooling takes: Cardmarket's bulk-import CSV, TCGplayer, Whatnot. Nothing ever lists without the seller seeing the price first.",
-      "Around that: a grade checker that straightens the card with a homography and measures centring as geometry — reported as a ceiling, with corners and edges as whitening and an explicit refusal to guess at surface; pack sessions that count every pull against what the box cost; sets as checklists; price history the app records itself; and Google sign-in backup to my own server, which holds exactly three things — who you are, your binder, and the last few versions of it. Pro sells monthly, yearly or once for good, and scanning is never gated.",
+      "The full card catalogue lives inside the app, so identification is instant and works without a signal, whether you're at a fair or sitting in the car. Reading the card uses ML Kit OCR, but card text is far from straightforward. Attack names get mistaken for card names, collector numbers arrive mangled and promotional cards can use set codes that differ from the stored data. The parser identifies the name from the card layout, matches it word by word, checks the number against the set size and requires two agreeing reads before accepting a result. When foil glare defeats the text reader, a difference hash of the artwork identifies the card by its picture instead.",
+      "Selling is where the time savings add up. Connect an eBay account through my own OAuth server. The app never holds the account token. Select fifty cards and Pokellectr writes each listing with every item-specific field eBay requires, using today's market prices and a minimum price you set. When a card sells, it leaves the binder automatically. For marketplaces without a usable API, the app generates import files for their own tools: Cardmarket, TCGplayer and Whatnot.",
+      "There's more than scanning and selling. The grade checker straightens a card using a homography, then measures centring as geometry. Pack sessions track every pull against the cost of the box. There are also set checklists, price history and Google sign-in backup to my own server. Pro is available monthly, yearly or as a one-off lifetime purchase. Scanning itself is never behind a paywall.",
     ],
     highlights: [
-      "Whole card catalogue on the phone — identification works offline",
-      "Hands-free auto-scan, two reads must agree, art-hash fallback",
-      "List straight to eBay with every item specific filled in",
-      "Sold on eBay? It leaves the binder on its own",
-      "Export files for Cardmarket, TCGplayer and Whatnot",
-      "Grade checker: measured centring, corner and edge wear",
-      "Pack sessions, set checklists, price history, Google backup",
+      "Full card catalogue stored on the phone, available offline",
+      "Two agreeing OCR reads, with artwork-hash fallback",
+      "Complete eBay listings, with item-specific fields filled in",
+      "Import files for Cardmarket, TCGplayer and Whatnot",
+      "Grade checker measures centring, corners and edge wear",
     ],
-    stack: ["React Native", "Expo", "TypeScript", "ML Kit OCR", "eBay Sell API", "OAuth server", "RevenueCat", "TCGplayer data", "Google Sign-In"],
+    stack: ["React Native", "Expo", "TypeScript", "ML Kit OCR", "eBay Sell API", "OAuth server", "RevenueCat", "Google Sign-In"],
     links: [
       { label: "Get it on Google Play", href: "https://play.google.com/store/apps/details?id=com.sailscards.trg", primary: true },
     ],
-    accent: "#FFD84D",
-    shot: "/shots/hero-pokellectr.webp",
-    shotFit: "landscape",
+    shots: "phone",
     images: [
-      { src: "/shots/pokellectr-scan-device.webp", caption: "Point, scan, it's in your binder — name, set, number and price in about a second" },
-      { src: "/shots/pokellectr-sell-device.webp", caption: "Sell on eBay — tick the cards, it writes every listing priced off today's market" },
-      { src: "/shots/pokellectr-grade-device.webp", caption: "Grade checker — mark the corners, it measures centring and wear" },
-      { src: "/shots/pokellectr-packs-device.webp", caption: "Pack sessions — every pull counted against what the box cost" },
-      { src: "/shots/pokellectr-collection-device.webp", caption: "The binder — every printing, every price, sorted your way" },
+      { src: "/shots/pokellectr-scan.webp", caption: "Point, scan, done. The card is in your binder." },
+      { src: "/shots/pokellectr-sell.webp", caption: "Select the cards and let the app write every eBay listing" },
+      { src: "/shots/pokellectr-grade.webp", caption: "Grade checker: measured centring and card wear" },
+      { src: "/shots/pokellectr-packs.webp", caption: "Pack sessions: every pull measured against the box cost" },
     ],
   },
   {
     id: "clippd",
-    logo: "/logos/clippd.png",
-    clip: "/clips/clippd.mp4",
-    clipSm: "/clips/clippd-sm.mp4",
-    poster: "/clips/clippd.webp",
-    venue: "factory",
-    place: "The works",
-    guide:
-      "A long YouTube video goes in one end. Captioned vertical clips come out the other, and it posts them to every YouTube and TikTok account you own.",
-    index: "04",
-    code: "NO_04",
+    no: "04",
     name: "ClippD",
-    kind: "Clipping and publishing software — licensed, runs on your machine",
-    status: "Licensing",
-    statusTone: "live",
-    year: "2026",
-    version: "Python · FastAPI",
+    kind: "Video clipping software",
+    status: "Licensed, runs locally",
+    tone: "live",
+    year: "2026 —",
+    version: "Desktop",
+    platform: "Python · FastAPI",
+    accent: "#ff5c8a",
+    flood: "#5b3df5",
+    onFlood: "#ffffff",
+    pitch: "Feed it a long video. Get captioned vertical clips, published across your accounts.",
+    ink: "#c2185b",
+    logo: "/logos/clippd-icon.png",
     blurb:
-      "Give it a long YouTube video and it finds the best moments, cuts them vertical with word-by-word captions, posts them across every YouTube and TikTok account you own — and, if you clip for paid campaigns, it finds the briefs, follows their rules and files the submissions for you.",
+      "Give ClippD a long YouTube video and it finds the strongest moments, turns them into vertical clips with word-by-word captions and publishes them across your YouTube and TikTok accounts. It also handles submissions for paid clipping campaigns.",
     body: [
-      "Every candidate window is snapped to sentence boundaries and scored on five axes — hook, emotion, payoff, clarity and whether a stranger could follow it cold — then overlapping cuts are suppressed so you get distinct moments, not ten versions of one. Claude re-ranks the shortlist and writes the titles and captions; without a key the local scorer carries everything. Rendering is ffmpeg with ASS captions burned in one word per dialogue event, five caption presets, three framing modes including a speaker-follow crop, and ten-minute 16:9 compilations with cold open, chapter cards and a thumbnail, rendered in about two minutes on NVENC.",
-      "The Whop side is what makes it a business tool. Whop Content Rewards pays per thousand views for clipping footage a brand has licensed, under rules the brand sets and a submission window of thirty minutes after a clip goes live. ClippD connects to your Whop account, searches the marketplace from inside the app, and a marketplace autopilot scans every six hours: it refreshes each campaign's remaining budget and burn rate, pauses the ones about to run dry, adds the best new listings and starts cutting their footage unattended. Each brief's rules — must-say keywords, banned topics, length limits, logo overlay, required tags and mentions, posts per account — travel with every clip, so nothing gets rejected for a rule somebody forgot.",
-      "Posting is scheduled to each account's own slots with jitter, caps and minimum gaps. The moment a campaign clip goes live, a headless browser drives Whop's submission form inside the window, reads the verdict back, and a sync mirrors Whop's review status, view counts and payouts onto the post — so the Growth page shows what each clip actually earned, not an estimate. A rights gate blocks any clip without a recorded basis for reuse and appends attribution at commit. ClippD runs locally on your own machine — your accounts, your browser profile, your footage never leave it. I licence copies; get in touch below.",
+      "ClippD scores every candidate clip across five areas: hook, emotion, payoff, clarity and whether someone unfamiliar with the subject could follow it. Candidate windows snap to sentence boundaries, and overlapping cuts are removed. You get distinct moments rather than ten slightly different versions of the same one. Claude re-ranks the shortlist and writes titles and captions. No API key? The local scoring system handles the job. Rendering uses ffmpeg, with captions burned in one word at a time. There are three framing modes, including a speaker-follow crop, and long-form compilations are rendered using NVENC.",
+      "Paid clipping campaigns run through Whop. ClippD searches the marketplace, then an autopilot monitors each campaign's remaining budget, pauses campaigns close to running out and starts cutting the best new opportunities without supervision. Each brief's rules are carried through to every clip. A headless browser submits the finished work within Whop's thirty-minute window, then brings the verdict, views and payout back into the app. Everything runs on your own machine. Your accounts and footage stay there too.",
     ],
     highlights: [
-      "Five-axis clip scoring, Claude re-ranking, word-timed captions",
-      "Whop marketplace search and connection inside the app",
-      "Marketplace autopilot: scout, forecast budget, auto-add, auto-pause",
-      "Campaign rules enforced on every clip, caption and post",
-      "Headless submitter files each clip within Whop's 30-minute window",
-      "Whop sync: verdicts, view counts and payouts mirrored onto posts",
-      "Multi-account YouTube + TikTok scheduling, compilations, rights gate",
-      "Runs on your own machine — nothing leaves it",
+      "Five-axis clip scoring, Claude re-ranking and word-timed captions",
+      "Campaign rules applied to every clip, caption and post",
+      "Headless Whop submission within the thirty-minute window",
+      "Scheduling across multiple YouTube and TikTok accounts",
     ],
-    stack: ["Python", "FastAPI", "ffmpeg", "yt-dlp", "SQLite", "Claude API", "YouTube Data API", "Playwright", "Whop Content Rewards", "Vanilla JS"],
+    stack: ["Python", "FastAPI", "ffmpeg", "yt-dlp", "SQLite", "Claude API", "YouTube Data API", "Playwright"],
     links: [
       { label: "Enquire about a licence", href: "mailto:hello@kriscreates.co.uk?subject=ClippD%20licence%20enquiry", primary: true },
     ],
-    accent: "#FF5C8A",
-    shot: "/shots/hero-clippd.webp",
-    shotFit: "landscape",
+    shots: "landscape",
     images: [
-      { src: "/shots/clippd-campaigns.webp", caption: "Campaigns — Whop connected, marketplace autopilot on, every brief's budget, burn rate and rules in one place" },
-      { src: "/shots/clippd-clips.webp", caption: "The clip library — every cut scored on hook, emotion and payoff, captioned, queued or live" },
-      { src: "/shots/clippd-dashboard.webp", caption: "Dashboard — 764 clips found, 336 scheduled across four accounts, 137 published" },
-      { src: "/shots/clippd-studio.webp", caption: "Caption studio — five presets, three framing modes, live preview of the burn-in" },
+      { src: "/shots/clippd-dashboard-2026-12.webp", caption: "Dashboard: 4,898 clips found, 1,152 published across seven accounts (account names hidden)" },
+      { src: "/shots/clippd-clips-2026-12.webp", caption: "Clip library: every cut scored, captioned, queued or published" },
+      { src: "/shots/clippd-campaigns-2026-12.webp", caption: "Campaigns: marketplace autopilot, budgets, burn rates and brief rules" },
+      { src: "/shots/clippd-studio-2026-12.webp", caption: "Caption studio: five presets, three framing modes and a live preview" },
+    ],
+  },
+  {
+    id: "retroreboot",
+    no: "05",
+    name: "RetroReboot",
+    kind: "Android games console",
+    status: "Private beta",
+    tone: "beta",
+    year: "2026 —",
+    version: "v1.0.18",
+    platform: "Kotlin",
+    accent: "#e5323a",
+    flood: "#0b102c",
+    onFlood: "#ffffff",
+    pitch: "A games console for the family's tablets. The kids play together. It updates itself.",
+    arcade: true,
+    ink: "#b71c24",
+    logo: "/logos/retroreboot-icon.png",
+    wordmark: "/logos/retroreboot.webp",
+    blurb:
+      "One games console for the family's tablets. The kids can play together, and the launcher keeps itself up to date. Nobody has to fiddle with updates.",
+    body: [
+      "RetroReboot began as two separate apps. They're now one native Kotlin launcher, running classic game systems through native emulator cores called over JNI. Box art, saves and controllers are all handled in one place. The result is simple enough for a seven-year-old to pick a game and start playing, without a parent having to configure anything.",
+      "The online side is RetroReboot Network. It brings together friends, game invites that open straight into a session, play-together sessions that survive when one player leaves, profiles and leaderboards. Updates come from my own server. The app checks a version file, displays an update button on the console screen and installs the new build. There are 32-bit and 64-bit builds for older tablets. No pairing, no app store and no need for anyone to be at the tablet to manage an update.",
+    ],
+    highlights: [
+      "Native Kotlin launcher running emulator cores through JNI",
+      "Friends, invites and sessions that survive player drop-outs",
+      "Player profiles and leaderboards",
+      "Self-updating from my own server, with 32-bit and 64-bit builds",
+    ],
+    stack: ["Kotlin", "Android SDK", "JNI", "C/C++ cores", "PHP", "Python build tooling"],
+    links: [],
+    shots: "landscape",
+    images: [
+      { src: "/shots/retroreboot-console.webp", caption: "The console screen: continue playing, every system on one shelf, with updates ready when available" },
+      { src: "/shots/retroreboot-leaderboards.webp", caption: "Profiles and leaderboards: play time and medals, against friends and the world (player name hidden)" },
+      { src: "/shots/retroreboot-friends.webp", caption: "Friends: swap codes or scan a QR to see who's playing (codes and names hidden)" },
     ],
   },
 ];
 
 /* ---------------------------------------------------------
-   CAPABILITY — the full-stack proof
+   STACK
 --------------------------------------------------------- */
 export const capability = [
   {
     title: "Front end",
-    line: "Interfaces and game canvases",
-    items: ["React 19", "React Native", "TypeScript", "Framer Motion", "HTML5 Canvas", "MapLibre", "CSS architecture", "Responsive & mobile"],
+    items: ["React 19", "React Native", "TypeScript", "HTML5 Canvas", "MapLibre", "CSS architecture", "Kotlin + Android UI"],
   },
   {
     title: "Back end",
-    line: "Data, auth and money",
-    items: ["PHP 8", "Python", "FastAPI", "Node.js", "MySQL", "SQLite", "REST APIs", "Data pipelines", "OCR & ML Kit"],
+    items: ["PHP 8", "Python", "FastAPI", "Node.js", "MySQL", "SQLite", "REST APIs", "OAuth", "Data pipelines"],
   },
   {
     title: "Platform",
-    line: "Shipping and keeping it alive",
-    items: ["WordPress & WooCommerce", "Plugin architecture", "Licence servers", "Expo / Android builds", "ffmpeg & NVENC", "Claude API", "Release tooling", "Auto-updates"],
+    items: ["WordPress + WooCommerce", "Licence servers", "Linux VPS + nginx", "Android + Google Play", "Stripe", "ffmpeg", "Claude API", "Vercel"],
   },
 ];
 
 /* ---------------------------------------------------------
-   HEAD OFFICE — the things that belong in a footer.
-
-   Every line here is checked against what is already
-   published on the company's own sites. Nothing about the
-   trading name, the registration or the policies is written
-   from memory.
+   COMPANY — checked against the company's own published pages
 --------------------------------------------------------- */
 export const office = {
   company: "AlfieLucas Ltd",
   tradingAs: "KrisCreates",
   registration: "Registered in England and Wales, company no. 16916815",
-  site: [
-    "This site has no forms, no accounts and no analytics of any kind — nothing here asks you for anything or records what you looked at.",
-    "It is static files on a host, so the host keeps its own ordinary request logs. That is the whole of it.",
-  ],
+  site: "No forms, no accounts and no cookies. Visits are counted anonymously with Vercel Web Analytics: which pages are seen and where visitors came from, nothing that identifies you or follows you to other sites. The host keeps its own ordinary request logs.",
   policies: [
-    {
-      label: "CompKit — privacy policy",
-      href: "https://compkit.kriscreates.co.uk/privacy-policy.html",
-    },
-    {
-      label: "CompKit — terms",
-      href: "https://compkit.kriscreates.co.uk/terms.html",
-    },
-    {
-      label: "Pokellectr — privacy policy",
-      href: "https://pokellectr.kriscreates.co.uk/privacy/",
-    },
+    { label: "CompKit privacy policy", href: "https://compkit.kriscreates.co.uk/privacy-policy.html" },
+    { label: "CompKit terms", href: "https://compkit.kriscreates.co.uk/terms.html" },
+    { label: "Pokellectr privacy policy", href: "https://pokellectr.kriscreates.co.uk/privacy/" },
   ],
 };
 
 export const links = [
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/kriscreatesuk/", tag: "in" },
-  { label: "Upwork", href: "https://www.upwork.com/freelancers/~015ddc5bd348bef361", tag: "Up" },
-  { label: "Fiverr", href: "https://www.fiverr.com/sellers/webbodevvo/", tag: "fi" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/kriscreatesuk/" },
+  { label: "GitHub", href: "https://github.com/KrisCreatesUK" },
+  { label: "Upwork", href: "https://www.upwork.com/freelancers/~015ddc5bd348bef361" },
+  { label: "Fiverr", href: "https://www.fiverr.com/sellers/webbodevvo/" },
+];
+
+/* How a contract runs, in plain steps. */
+export const howIWork = [
+  { k: "Scope", v: "First we agree what it needs to do and what counts as done. It's written down before I start." },
+  { k: "Build", v: "Front end, back end, database and admin side. One developer, one clear line of responsibility." },
+  { k: "Ship", v: "I take it live: servers, domains, store listings and payments. Whatever the product needs." },
+  { k: "Keep it running", v: "Launch isn't the finish line. Updates, fixes and monitoring after release. It's how I run my own products." },
 ];

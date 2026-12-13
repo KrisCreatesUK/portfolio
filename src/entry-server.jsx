@@ -7,8 +7,6 @@
    (Bingbot, GPTBot, PerplexityBot, ClaudeBot) get the real
    page copy and the real outbound links.
 
-   Stage (three.js) is lazy() behind <Suspense fallback={null}>,
-   so it resolves to nothing here — no WebGL needed on the server.
    ========================================================= */
 
 import { renderToStaticMarkup } from "react-dom/server";

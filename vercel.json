@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/compkit-release",
+      "destination": "https://compkit.kriscreates.co.uk/api/release.php?info"
+    }
+  ]
+}
